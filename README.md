@@ -53,9 +53,8 @@ Horizon 2020 research and innovation programme under the Marie Skłodowska-Curie
 665778 (H2020-MSCA-COFUND). 
 
 <p align="center">
-<img src="https://europa.eu/european-union/sites/europaeu/files/docs/body/flag_yellow_high.jpg" width="40">
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Flag_yellow_high.jpg" width="40">
 </p>
-
 
 *****
 
