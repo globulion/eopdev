@@ -22,21 +22,25 @@ for fragment-based methods of Quantum Chemistry of extended molecular
 aggregates.
 
 EOPDev is a Psi4 plugin with extensive Python 3 interface. 
-Currently, a few efficient methods that utilize EOP's and related approaches
-are implemented and tested against reference solutions:
+The long-term goal of EOPDev is to provide tools and algorithms for
+EOP-based fragmentation of electronic structure methods
+at wavefunction and (TD)DFT levels:
 
 *******
-  1. Short-range components of interaction energy at Hartree-Fock level
-  2. Excitation energy transfer couplings at CIS level
-  3. Polarization of electronic density in non-uniform electric fields at any level
+  1. Low-level routines to absorb two-electron integrals into EOPs
+  3. Fragmentation libraries such as superimposition and system assembly routines 
+  3. Fragment-based diabatization schemes
 *******
 
-Places to go:
+Fragmentation methods developed using this software can be 
+applicable in biochemistry and nanomaterials chemistry.
+
+See also:
  * [EOPDev Code](https://github.com/globulion/eopdev)
  * [Current Issues](https://github.com/globulion/eopdev/issues)
  * [Project Website](http://www.polonez.pwr.edu.pl)
 
-This wikipages might be updated in the future.
+This software is constantly being developed and new releases will be published in the future.
 
 *******
 
