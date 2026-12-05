@@ -893,6 +893,15 @@ class ChargeTransferEnergySolver : public OEPDevSolver
  *
  *   > In order to construct this solver, **always** use the `OEPDevSolver::build` static factory method.
  *
+ * \note HOMO-LUMO amplitude. In the ET/HT elements and in the overlaps \f$ S_{13}, S_{14}, S_{23}, S_{24} \f$
+ * the amplitude \f$ t^X_{H\rightarrow L} \f$ is the coefficient \f$ c^X_{HL} \f$ of the normalized
+ * spin-adapted HOMO-LUMO configuration of the isolated monomer X, \f$ c^X_{HL} = \sqrt{2}\, U^{X,\alpha}_{HL} \f$,
+ * where \f$ U^{X,\alpha}_{HL} \f$ is the alpha spin-orbital CIS amplitude (`CISData::t_homo_lumo`).
+ * Earlier versions used \f$ t^X_{H\rightarrow L} = U^{X,\alpha}_{HL}/\sqrt{2} = c^X_{HL}/2 \f$
+ * (the additional factor \f$ 1/\sqrt{2} \f$ of eqn (32) of \cite OEP-2.2020), which halves the ET/HT elements
+ * and scales the indirect (TI-2, TI-3) contributions by 1/4. This convention is still available with
+ * `TI_AMPLITUDE_CONVENTION PCCP2021` to reproduce the results of \cite OEP-2.2020; the default is `SPIN_ADAPTED`.
+ *
  * Below the detailed description of the implemented equations is given 
  * for each of the above provided methods.
  * In the formulae across, it is assumed that the orbitals are real.
@@ -1202,6 +1211,10 @@ class EETCouplingSolver : public OEPDevSolver
 
     ///
     std::shared_ptr<CISData> get_cis_data(int i, int I, int nH, int nL, bool symm);
+
+    /// Factor f in \f$ t = f\,U^\alpha_{HL} \f$ set by `TI_AMPLITUDE_CONVENTION`:
+    /// \f$ \sqrt{2} \f$ (`SPIN_ADAPTED`, \f$ t = c_{HL} \f$) or \f$ 1/\sqrt{2} \f$ (`PCCP2021`, \f$ t = c_{HL}/2 \f$)
+    double ti_amplitude_factor_();
 };
 
 

@@ -105,6 +105,12 @@ int read_options(std::string name, Options& options)
         options.add_bool   ("TrCAMM_SYMMETRIZE"           , true                 );
         options.add_bool   ("TI_CIS_SCF_FOCK_MATRIX"      , false                );
         options.add_bool   ("TI_CIS_PRINT_FOCK_MATRIX"    , false                );
+        /*- TI/CIS: HOMO-LUMO amplitude t in the ET/HT elements and in the S_13, S_14, S_23, S_24 overlaps:
+            SPIN_ADAPTED - t = c_HL = sqrt(2) U^alpha_HL (normalized spin-adapted configuration; correct);
+            PCCP2021     - t = U^alpha_HL / sqrt(2) = c_HL / 2, as in all earlier versions and in
+                           Blasiak, Bartkowiak, Gora, PCCP 23, 1923 (2021); ET/HT elements halved and
+                           TI-2/TI-3 contributions scaled by 1/4. Kept only to reproduce earlier results. -*/
+        options.add_str    ("TI_AMPLITUDE_CONVENTION"     , "SPIN_ADAPTED"       );
         options.add_int    ("PHASE_HOMO_A"                , 1                    );
         options.add_int    ("PHASE_HOMO_B"                , 1                    );
         options.add_int    ("PHASE_LUMO_A"                , 1                    );
