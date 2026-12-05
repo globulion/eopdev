@@ -176,8 +176,9 @@ double EETCouplingSolver::compute_benchmark_fujimoto_ti_cis() { //TODO
   // Collect CIS data
   double E_ex_A = cis_data_A->E_ex;                        // Excitation energy of A wrt ground state
   double E_ex_B = cis_data_B->E_ex;                        // Excitation energy of B wrt ground state
-  double t_A = cis_data_A->t_homo_lumo * sqrt(1.0/2.0);    // CIS amplitude of A renormalized to the dimer
-  double t_B = cis_data_B->t_homo_lumo * sqrt(1.0/2.0);    // CIS amplitude of B renormalized to the dimer
+  const double t_fac = this->ti_amplitude_factor_();       // t = t_fac * U^alpha_HL (TI_AMPLITUDE_CONVENTION)
+  double t_A = cis_data_A->t_homo_lumo * t_fac;            // HOMO->LUMO amplitude of A
+  double t_B = cis_data_B->t_homo_lumo * t_fac;            // HOMO->LUMO amplitude of B
   SharedMatrix Pe_A = cis_data_A->Pe;                      // Excited state bond order matrix of A
   SharedMatrix Pe_B = cis_data_B->Pe;                      // Excited state bond order matrix of B
   SharedMatrix Peg_A = cis_data_A->Peg;                    // Transition density matrix of A
@@ -912,8 +913,9 @@ double EETCouplingSolver::compute_oep_based_fujimoto_ti_cis() { //TODO
   }
 
   // CIS amplitudes (aggregate)
-  double t_A = oep_1->oep("Fujimoto.CIS").cis_data->t_homo_lumo * sqrt(1.0/2.0); // sqrt(na_A/na_AB); --> wrong!
-  double t_B = oep_2->oep("Fujimoto.CIS").cis_data->t_homo_lumo * sqrt(1.0/2.0); // sqrt(na_B/na_AB); --> wrong!
+  const double t_fac = this->ti_amplitude_factor_();       // t = t_fac * U^alpha_HL (TI_AMPLITUDE_CONVENTION)
+  double t_A = oep_1->oep("Fujimoto.CIS").cis_data->t_homo_lumo * t_fac;
+  double t_B = oep_2->oep("Fujimoto.CIS").cis_data->t_homo_lumo * t_fac;
 
   // Compute Overlap integrals between basis functions
   psi::SharedMatrix Smo_oAoB = psi::Matrix::triplet(oep_1->cOcc(), Sao_1p2p, oep_2->cOcc(), true, false, false);
@@ -1165,6 +1167,16 @@ double EETCouplingSolver::compute_oep_based_fujimoto_ti_cis() { //TODO
 
 
   return e; 
+}
+
+double EETCouplingSolver::ti_amplitude_factor_() {
+  const std::string conv = options_.get_str("TI_AMPLITUDE_CONVENTION");
+  double f;
+  if      (conv == "SPIN_ADAPTED") f = sqrt(2.0);      // t = c_HL
+  else if (conv == "PCCP2021"    ) f = sqrt(1.0/2.0);  // t = c_HL/2 (Blasiak et al., PCCP 23, 1923 (2021))
+  else throw psi::PSIEXCEPTION("OEPDEV: TI_AMPLITUDE_CONVENTION must be SPIN_ADAPTED or PCCP2021");
+  psi::outfile->Printf("  TI amplitude convention: %s (t = %.6f * U_alpha(H->L))\n", conv.c_str(), f);
+  return f;
 }
 
 std::shared_ptr<CISData> EETCouplingSolver::get_cis_data(int i, int I, int nH, int nL, bool symm) {
